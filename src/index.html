@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>走马灯画幅步进演示</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div class="frame-counter">
+      <span class="current-num" id="current-num">1</span>
+      <span class="separator">/</span>
+      <span class="total-num" id="total-num">8</span>
+    </div>
+
+    <div class="frame-display">
+      <div class="frame-canvas">
+        <span class="frame-letter" id="frame-letter">A</span>
+        <span class="frame-title-label" id="frame-title">起灯</span>
+      </div>
+    </div>
+
+    <div id="narration"></div>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button class="btn" id="btn-prev">
+          <span class="icon">◂</span>
+          <span>上一幅</span>
+        </button>
+        <button class="btn" id="btn-reset">
+          <span class="icon">⟲</span>
+          <span>回到第一幅</span>
+        </button>
+        <button class="btn" id="btn-next">
+          <span>下一幅</span>
+          <span class="icon">▸</span>
+        </button>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-track">
+          <div id="progress-fill"></div>
+          <div id="progress-handle"></div>
+        </div>
+      </div>
+      <div class="progress-ticks" id="progress-ticks"></div>
+    </div>
+
+    <div class="frame-list" id="frame-list">
+      <div class="frame-list-item active" data-index="0">
+        <span class="item-id">A</span>
+        <span class="item-title">起灯</span>
+      </div>
+      <div class="frame-list-item" data-index="1">
+        <span class="item-id">B</span>
+        <span class="item-title">奔马</span>
+      </div>
+      <div class="frame-list-item" data-index="2">
+        <span class="item-id">C</span>
+        <span class="item-title">飞鸟</span>
+      </div>
+      <div class="frame-list-item" data-index="3">
+        <span class="item-id">D</span>
+        <span class="item-title">游鱼</span>
+      </div>
+      <div class="frame-list-item" data-index="4">
+        <span class="item-id">E</span>
+        <span class="item-title">祥云</span>
+      </div>
+      <div class="frame-list-item" data-index="5">
+        <span class="item-id">F</span>
+        <span class="item-title">瑞兽</span>
+      </div>
+      <div class="frame-list-item" data-index="6">
+        <span class="item-id">G</span>
+        <span class="item-title">繁花</span>
+      </div>
+      <div class="frame-list-item" data-index="7">
+        <span class="item-id">H</span>
+        <span class="item-title">归灯</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
