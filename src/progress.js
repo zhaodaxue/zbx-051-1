@@ -8,6 +8,18 @@ let currentIndex = 0
 let bookmarks = loadBookmarks()
 let filterMode = loadFilterMode()
 
+if (filterMode) {
+  if (bookmarks.size === 0) {
+    filterMode = false
+    try { localStorage.setItem(FILTER_KEY, '0') } catch (e) {}
+  } else {
+    const visible = [...bookmarks].sort((a, b) => a - b)
+    if (!visible.includes(currentIndex)) {
+      currentIndex = visible[0]
+    }
+  }
+}
+
 const eventTarget = new EventTarget()
 
 function loadBookmarks() {
@@ -217,10 +229,15 @@ export function initProgress() {
   function updateProgressUI() {
     const visible = getVisibleIndices()
     const visibleCount = visible.length
-    const visiblePos = visible.indexOf(currentIndex)
+    let visiblePos = visible.indexOf(currentIndex)
+
+    if (visiblePos < 0 && visibleCount > 0) {
+      currentIndex = visible[0]
+      visiblePos = 0
+    }
 
     let pct = 0
-    if (visibleCount > 1) {
+    if (visibleCount > 1 && visiblePos >= 0) {
       pct = (visiblePos / (visibleCount - 1)) * 100
     }
     fill.style.width = pct + '%'

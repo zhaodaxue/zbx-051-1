@@ -1,5 +1,5 @@
 import { FRAMES } from './frames.js'
-import { onIndexChange } from './progress.js'
+import { onIndexChange, getIndex } from './progress.js'
 
 const FADE_DURATION = 400
 
@@ -16,7 +16,8 @@ export function initNarration() {
 
   onIndexChange(updateNarration)
 
-  narrationEl.textContent = FRAMES[0].narration
+  const initialIndex = getIndex()
+  narrationEl.textContent = FRAMES[initialIndex].narration
   requestAnimationFrame(() => {
     narrationEl.classList.add('visible')
   })

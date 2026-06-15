@@ -173,17 +173,17 @@ function initApp() {
     updateTicks()
   })
 
+  if (getFilterMode() && !canEnableFilter()) {
+    setFilterMode(false)
+  }
+
   initProgress()
   initNarration()
-  updateDisplay(0)
+  updateDisplay(getIndex())
   updateListBookmarks()
   updateFilterSwitchState()
   updateCounter()
   updateTicks()
-
-  if (getFilterMode() && !canEnableFilter()) {
-    setFilterMode(false)
-  }
 }
 
 document.addEventListener('DOMContentLoaded', initApp)
